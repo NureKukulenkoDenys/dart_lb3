@@ -1,0 +1,25 @@
+name: Dart checks
+
+on:
+  push:
+    branches: [main, lab2-oop]
+  pull_request:
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: Install dependencies
+        run: dart pub get
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+      - name: Analyze source
+        run: dart analyze
+      - name: Check automatic fixes
+        run: dart fix --dry-run
+      - name: Run unit tests
+        run: dart test
