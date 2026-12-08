@@ -1,4 +1,5 @@
 import 'package:music_album_catalog/album.dart';
+import 'package:music_album_catalog/album_streams.dart';
 import 'package:music_album_catalog/async_experiments.dart';
 import 'package:music_album_catalog/async_repository.dart';
 
@@ -21,4 +22,18 @@ Future<void> main() async {
   print('.wait: ${errors.partialSuccesses} успішні, '
       '${errors.failedOperations} помилка');
   print(await demonstrateUnawaitedError());
+
+  var started = false;
+  final stream = albumGenerator(<Album>[album], onStart: () => started = true);
+  print('Генератор до підписки: $started');
+  await for (final record in stream) {
+    print('Stream: ${record.title}');
+  }
+  print('Генератор після підписки: $started');
+  print('Події до підписки: ${await demonstrateBufferedEvents()}');
+  print('listen: ${await demonstrateListenCancellation()}');
+  print('Помилки потоку: ${await demonstrateStreamErrors()}');
+  print('Друга підписка: ${await demonstrateSingleSubscription()}');
+  print('Broadcast: ${await demonstrateBroadcast()}');
+  print('where/map/take: ${await demonstrateEventPipeline()}');
 }
