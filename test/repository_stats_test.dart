@@ -60,7 +60,14 @@ void main() {
 
   test('classifyAlbum handles mini albums and 45 minute boundary', () {
     final mini = Album('A', 'Mini', 2020, 'C', 4, const Duration(minutes: 15));
-    final extended = Album('B', 'Full', 2020, 'C', 12, const Duration(minutes: 45));
+    final extended = Album(
+      'B',
+      'Full',
+      2020,
+      'C',
+      12,
+      const Duration(minutes: 45),
+    );
     expect(classifyAlbum(mini), 'Мініальбом');
     expect(classifyAlbum(extended), 'Розширений повноформатний альбом');
   });

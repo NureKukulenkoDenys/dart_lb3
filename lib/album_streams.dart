@@ -60,13 +60,13 @@ Future<List<String>> demonstrateBufferedEvents() async {
 Future<List<String>> demonstrateListenCancellation() async {
   final received = <String>[];
   final done = Completer<void>();
-  final subscription = albumGenerator(<Album>[
-    Album.fromCsv('Pink Floyd;The Wall;1979;Harvest;26;81'),
-    Album.fromCsv('Nirvana;Nevermind;1991;DGC;12;49'),
-  ], interval: Duration.zero).listen(
-    (album) => received.add(album.title),
-    onDone: done.complete,
-  );
+  final subscription = albumGenerator(
+    <Album>[
+      Album.fromCsv('Pink Floyd;The Wall;1979;Harvest;26;81'),
+      Album.fromCsv('Nirvana;Nevermind;1991;DGC;12;49'),
+    ],
+    interval: Duration.zero,
+  ).listen((album) => received.add(album.title), onDone: done.complete);
   try {
     await done.future;
   } finally {
@@ -126,8 +126,7 @@ Future<String> demonstrateSingleSubscription() async {
   return message;
 }
 
-Future<({List<int> first, List<int> second})>
-demonstrateBroadcast() async {
+Future<({List<int> first, List<int> second})> demonstrateBroadcast() async {
   final controller = StreamController<int>.broadcast();
   final first = <int>[];
   final second = <int>[];
