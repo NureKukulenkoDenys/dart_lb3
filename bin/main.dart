@@ -1,5 +1,6 @@
 import 'package:music_album_catalog/album.dart';
 import 'package:music_album_catalog/album_streams.dart';
+import 'package:music_album_catalog/album_isolate.dart';
 import 'package:music_album_catalog/async_experiments.dart';
 import 'package:music_album_catalog/async_repository.dart';
 
@@ -36,4 +37,8 @@ Future<void> main() async {
   print('Друга підписка: ${await demonstrateSingleSubscription()}');
   print('Broadcast: ${await demonstrateBroadcast()}');
   print('where/map/take: ${await demonstrateEventPipeline()}');
+  final cpu = await benchmarkIsolate();
+  print('Синхронно: ${cpu.mainMs} мс, isolate: ${cpu.isolateMs} мс');
+  print('Однакові обчислення: ${cpu.mainResult == cpu.isolateResult}');
+  print('Глобальна змінна: ${await demonstrateIsolateGlobals()}');
 }
