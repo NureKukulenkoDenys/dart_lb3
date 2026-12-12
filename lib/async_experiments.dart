@@ -3,8 +3,10 @@ import 'dart:async';
 import 'album.dart';
 import 'async_repository.dart';
 
+/// Час трьох послідовних та одночасних операцій у мілісекундах.
 typedef WaitBenchmark = ({int sequentialMs, int concurrentMs});
 
+/// Підсумок порівняння Future.wait та розширення .wait при помилці.
 typedef FailureComparison = ({
   String futureWaitError,
   int partialSuccesses,
@@ -12,6 +14,7 @@ typedef FailureComparison = ({
   List<String> errors,
 });
 
+/// Вимірює час трьох незалежних операцій із затримкою 500 мс.
 Future<WaitBenchmark> benchmarkWaits() async {
   Future<int> operation(int number) async {
     await Future<void>.delayed(const Duration(milliseconds: 500));
@@ -23,7 +26,6 @@ Future<WaitBenchmark> benchmarkWaits() async {
   await operation(2);
   await operation(3);
   final sequentialMs = watch.elapsedMilliseconds;
-
   watch
     ..reset()
     ..start();
@@ -33,6 +35,7 @@ Future<WaitBenchmark> benchmarkWaits() async {
   return (sequentialMs: sequentialMs, concurrentMs: concurrentMs);
 }
 
+/// Порівнює загальну помилку Future.wait з частковими результатами .wait.
 Future<FailureComparison> compareWaitErrors() async {
   Future<int> operation(int number) async {
     await Future<void>.delayed(const Duration(milliseconds: 5));
@@ -48,19 +51,17 @@ Future<FailureComparison> compareWaitErrors() async {
   } on StateError catch (error) {
     futureWaitError = error.toString();
   }
-
   var partialSuccesses = 0;
   var failedOperations = 0;
   final errors = <String>[];
   try {
     await <Future<int>>[operation(1), operation(2), operation(3)].wait;
-  } on ParallelWaitError catch (error) {
+  } on ParallelWaitError<List<int?>, List<AsyncError?>> catch (error) {
     partialSuccesses = error.values.whereType<int>().length;
     final failures = error.errors.whereType<AsyncError>().toList();
     failedOperations = failures.length;
     errors.addAll(failures.map((failure) => failure.error.toString()));
   }
-
   return (
     futureWaitError: futureWaitError,
     partialSuccesses: partialSuccesses,
@@ -69,6 +70,7 @@ Future<FailureComparison> compareWaitErrors() async {
   );
 }
 
+/// Показує, що запис без await не з’являється у сховищі одразу.
 Future<({int immediately, int afterAwait})> demonstrateMissingAwait(
   Album album,
 ) async {
@@ -81,6 +83,7 @@ Future<({int immediately, int afterAwait})> demonstrateMissingAwait(
   return (immediately: immediately, afterAwait: repository.length);
 }
 
+/// Демонструє перехоплення асинхронної помилки захисною зоною.
 Future<String> demonstrateUnawaitedError() {
   final result = Completer<String>();
   runZonedGuarded(

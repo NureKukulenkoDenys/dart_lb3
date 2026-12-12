@@ -2,33 +2,49 @@ import 'dart:async';
 
 import 'album.dart';
 
+/// Базова подія зміни каталогу з ідентифікатором альбому.
 sealed class AlbumEvent {
+  /// Створює подію для заданого id.
   const AlbumEvent(this.id);
 
+  /// Ідентифікатор альбому, якого стосується подія.
   final String id;
 }
 
+/// Подія збереження альбому.
 final class AlbumSaved extends AlbumEvent {
+  /// Створює подію збереження.
   const AlbumSaved(super.id);
 }
 
+/// Подія видалення альбому.
 final class AlbumRemoved extends AlbumEvent {
+  /// Створює подію видалення.
   const AlbumRemoved(super.id);
 }
 
+/// Контролер потоку подій каталогу з одним слухачем.
 final class AlbumEventController {
+  /// Створює контролер із буферизацією до підписки.
+  AlbumEventController();
+
   final StreamController<AlbumEvent> _controller =
       StreamController<AlbumEvent>();
 
+  /// Потік подій для підписки споживача.
   Stream<AlbumEvent> get stream => _controller.stream;
 
+  /// Додає подію до потоку.
   void add(AlbumEvent event) => _controller.add(event);
 
+  /// Передає помилку слухачеві потоку.
   void addError(Object error) => _controller.addError(error);
 
+  /// Закриває контролер після доставки подій.
   Future<void> close() => _controller.close();
 }
 
+/// Ліниво видає альбоми по одному з указаним інтервалом.
 Stream<Album> albumGenerator(
   Iterable<Album> albums, {
   Duration interval = const Duration(milliseconds: 10),
@@ -41,6 +57,7 @@ Stream<Album> albumGenerator(
   }
 }
 
+/// Показує, що події до підписки зберігаються в буфері.
 Future<List<String>> demonstrateBufferedEvents() async {
   final controller = AlbumEventController();
   controller.add(const AlbumSaved('album-1'));
@@ -57,6 +74,7 @@ Future<List<String>> demonstrateBufferedEvents() async {
   return events;
 }
 
+/// Збирає назви через listen і гарантовано скасовує підписку.
 Future<List<String>> demonstrateListenCancellation() async {
   final received = <String>[];
   final done = Completer<void>();
@@ -75,12 +93,14 @@ Future<List<String>> demonstrateListenCancellation() async {
   return received;
 }
 
+/// Генерує подію, помилку та ще одну подію.
 Stream<String> eventsWithError() async* {
   yield 'album-1';
   yield* Stream<String>.error(StateError('Джерело даних недоступне'));
   yield 'album-3';
 }
 
+/// Порівнює поведінку await for та listen при помилці потоку.
 Future<({List<String> awaitFor, List<String> listen, int errors})>
 demonstrateStreamErrors() async {
   final fromAwaitFor = <String>[];
@@ -91,7 +111,6 @@ demonstrateStreamErrors() async {
   } on StateError {
     fromAwaitFor.add('Зупинено на помилці');
   }
-
   final fromListen = <String>[];
   var errors = 0;
   final done = Completer<void>();
@@ -111,6 +130,7 @@ demonstrateStreamErrors() async {
   return (awaitFor: fromAwaitFor, listen: fromListen, errors: errors);
 }
 
+/// Демонструє відмову при другій підписці на single-subscription потік.
 Future<String> demonstrateSingleSubscription() async {
   final controller = StreamController<int>();
   final first = controller.stream.listen((_) {});
@@ -126,6 +146,7 @@ Future<String> demonstrateSingleSubscription() async {
   return message;
 }
 
+/// Передає дві події двом одночасним слухачам broadcast-потоку.
 Future<({List<int> first, List<int> second})> demonstrateBroadcast() async {
   final controller = StreamController<int>.broadcast();
   final first = <int>[];
@@ -140,6 +161,7 @@ Future<({List<int> first, List<int> second})> demonstrateBroadcast() async {
   return (first: first, second: second);
 }
 
+/// Відбирає дві події збереження та повертає id у верхньому регістрі.
 Future<List<String>> demonstrateEventPipeline() async {
   final events = Stream<AlbumEvent>.fromIterable(<AlbumEvent>[
     const AlbumSaved('pink-floyd'),

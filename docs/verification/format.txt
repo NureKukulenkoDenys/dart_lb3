@@ -1,0 +1,7 @@
+$ dart format .
+Formatted bin\main.dart
+Formatted lib\album.dart
+Formatted lib\async_experiments.dart
+Formatted 19 files (3 changed) in 0.04 seconds.
+
+Exit code: 0

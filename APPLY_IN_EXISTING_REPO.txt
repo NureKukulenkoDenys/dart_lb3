@@ -1,0 +1,7 @@
+Розпакувати в корінь існуючого dart_lb3 (там, де pubspec.yaml, .git, test/).
+Це архів файлів для заміни, а не новий репозиторій. Усі 42 наявні тести, pubspec.yaml, pubspec.lock та історія Git залишаються без змін.
+Рекомендовано працювати в C:\Projects\dart_lb3, а не в OneDrive.
+Запустити VERIFY_AND_REPORT.bat. Готовий Dart_LB3_verified.pdf з'явиться в корені після всіх успішних перевірок.
+Git: git add lib bin analysis_options.yaml README.md docs tools VERIFY_AND_REPORT.bat
+ git commit -m "fix: type parallel wait errors, document API and benchmark isolates"
+ git push origin main

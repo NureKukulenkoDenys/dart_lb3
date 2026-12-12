@@ -1,0 +1,36 @@
+$ dart run bin/main.dart
+ЛР №3 — Асинхронна та паралельна обробка альбомів
+Збережено альбомів: 3
+Пошук: Pink Floyd — The Dark Side of the Moon (1973), 10 tracks, 43 min
+Видалено: true
+Без await: одразу=0, після очікування=1
+Три операції по 500 мс: послідовно 1538 мс, одночасно 516 мс
+Future.wait: Bad state: Не вдалося завантажити альбом №2
+.wait: 2 результати, 1 помилка; [Bad state: Не вдалося завантажити альбом №2]
+Асинхронний try/catch: Помилку перехопила зона: Bad state: Помилка після повернення Future
+До підписки генератор активний: false
+Надійшов альбом: The Dark Side of the Moon
+Надійшов альбом: Nevermind
+Надійшов альбом: Discovery
+Після підписки генератор активний: true
+Події до підписки: [album-1, album-2, album-3]
+Підписка listen: [The Wall, Nevermind]
+await for: [album-1, Зупинено на помилці]
+listen(cancelOnError: false): [album-1, album-3], помилок=1
+Single subscription: Bad state: Stream has already been listened to.
+Broadcast: (first: [10, 20], second: [10, 20])
+where/map/take: [PINK-FLOYD, DAFT-PUNK]
+Unhandled exception:
+Invalid argument(s): Illegal argument in isolate message: object is unsendable - Library:'dart:async' Class: _AsyncCompleter@5048458 (see restrictions listed at `SendPort.send()` documentation for more information)
+ <- Context num_variables: 9 <- Closure: () => int (from package:music_album_catalog/album_isolate.dart)
+ <- computation in Instance of '_RemoteRunner<int>' (from dart:isolate)
+
+#0      Isolate._spawnFunction (dart:isolate-patch/isolate_patch.dart:430:4)
+#1      Isolate.spawn (dart:isolate-patch/isolate_patch.dart:399:7)
+#2      Isolate.run (dart:isolate:288:15)
+#3      benchmarkIsolate (package:music_album_catalog/album_isolate.dart:88:35)
+<asynchronous suspension>
+#4      main (file:///C:/Users/kukul/OneDrive/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%82%D0%BE%D0%BB/%D0%BB%D0%B11%20dart/lb3/dart_lb3/bin/main.dart:56:15)
+<asynchronous suspension>
+
+Exit code: 255

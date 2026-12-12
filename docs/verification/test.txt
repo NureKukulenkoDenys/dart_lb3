@@ -1,0 +1,4 @@
+$ dart test --reporter expanded
+C:\Users\kukul\OneDrive\Рабочий стол\лб1 dart\lb3\dart_lb3\.dart_tool\package_config.json did not contain its own root package
+
+Exit code: 65

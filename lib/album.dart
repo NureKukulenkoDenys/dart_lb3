@@ -1,16 +1,32 @@
 import 'identifiable.dart';
 
+/// Найраніший допустимий рік випуску альбому.
 const int minReleaseYear = 1900;
+
+/// Найпізніший допустимий рік випуску альбому.
 const int maxReleaseYear = 2100;
 
+/// Незмінний музичний альбом із перевіркою даних під час створення.
 final class Album(
+  /// Назва виконавця.
   final String artist,
+
+  /// Назва альбому.
   final String title,
+
+  /// Рік випуску.
   final int year,
+
+  /// Назва звукозаписувального лейблу.
   final String label,
+
+  /// Кількість композицій.
   final int trackCount,
+
+  /// Загальна тривалість альбому.
   final Duration duration,
 ) implements Identifiable {
+  /// Створює альбом і перевіряє допустимість усіх його полів.
   this {
     if (artist.trim().isEmpty || title.trim().isEmpty || label.trim().isEmpty) {
       throw ArgumentError('Artist, title and label must not be empty.');
@@ -32,6 +48,7 @@ final class Album(
     const Duration(minutes: 1),
   );
 
+  /// Створює альбом із шести полів рядка CSV, розділених крапкою з комою.
   factory Album.fromCsv(String line) {
     final fields = line.split(';').map((value) => value.trim()).toList();
     if (fields.length != 6) {
@@ -55,14 +72,18 @@ final class Album(
     );
   }
 
+  /// Повертає кешований альбом зі значеннями за замовчуванням.
   factory Album.unknown() => _unknown;
 
+  /// Ідентифікатор із виконавця, назви та року випуску.
   @override
   String get id => '${artist.toLowerCase()}::${title.toLowerCase()}::$year';
 
+  /// Середня тривалість композиції в цілих секундах.
   Duration get averageTrackDuration =>
       Duration(seconds: duration.inSeconds ~/ trackCount);
 
+  /// Порівнює альбоми за всіма шістьма полями.
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -74,10 +95,12 @@ final class Album(
           trackCount == other.trackCount &&
           duration == other.duration;
 
+  /// Формує хеш-код на основі тих самих полів, що й оператор рівності.
   @override
   int get hashCode =>
       Object.hash(artist, title, year, label, trackCount, duration);
 
+  /// Повертає короткий текстовий опис альбому для консолі.
   @override
   String toString() =>
       '$artist — $title ($year), $trackCount tracks, ${duration.inMinutes} min';

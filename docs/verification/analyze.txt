@@ -1,0 +1,5 @@
+$ dart analyze --fatal-infos
+Analyzing dart_lb3...
+No issues found!
+
+Exit code: 0
